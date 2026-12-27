@@ -1,72 +1,21 @@
-# Streamfile Worker
-File To Link Telegram Bot Using Cloudflare Workers.
+# Streamfile CF (800MB+ Ready)
 
-<br>
+Cloudflare Worker + MTProto (Telethon) Streaming Setup.
 
-## 🗂 Variables
-```javascript
-const BOT_TOKEN = "BOT_TOKEN"; // Insert your bot token.
-const BOT_WEBHOOK = "/endpoint"; // Let it be as it is.
-const BOT_SECRET = "BOT_SECRET"; // Insert a powerful secret text.
-const BOT_OWNER = 123456789; // Insert your telegram account id.
-const BOT_CHANNEL = -100123456789; // Insert telegram channel id.
-const SIA_SECRET = "SIA_SECRET"; // Insert a powerful secret text.
-const PUBLIC_BOT = false; // Make your bot public.
-```
+## 1. Cloudflare Worker Setup (`worker.js`)
+1. `worker.js` mein ye values update karein:
+   - `BOT_TOKEN` (@BotFather se naya token)
+   - `BOT_OWNER` (aapka Telegram ID)
+   - `BOT_CHANNEL` (channel ID `-100...`, bot admin hona chahiye)
+   - `BACKEND_URL` (MTProto backend ka HTTPS URL)
+   - `STREAM_SECRET` (backend ke `STREAM_SECRET` se match hona chahiye)
+2. GitHub repo par upload karein (ya seedha Cloudflare Workers mein `worker.js` paste karein).
+3. Deploy hone ke baad open karein: `https://YOUR-WORKER.workers.dev/registerWebhook`
 
-### Setup:
-- Get `BOT_TOKEN` from [@botfather](https://t.me/botfather).
-    - Turn on `inline mode` in bot settings.
-    - Disable `inline feedback` for better results.
-- Change `BOT_WEBHOOK` with your preferred webhook.
-- Change `BOT_SECRET` with a powerful secret text (only `[A-Z, a-z, 0-9, _, -]` are allowed).
-- Change `SIA_SECRET` with a powerful secret text using [password-generator](https://1password.com/password-generator).
-- Change `PUBLIC_BOT` to make your bot public (only `[true, false]` are allowed).
-- Get `BOT_OWNER` from [@idbot](https://t.me/username_to_id_bot).
-- Get `BOT_CHANNEL` id by forwarding a message from channel to [@idbot](https://t.me/username_to_id_bot).
-  - Channel **ID** must start with `-100`.
-  - Bot must be **admin** in channel with **edit rights**.
-
-<br>
-
-## ⚙️Deploy
-- Create a [Cloudflare](https://www.cloudflare.com/) **account**.
-- Navigate to `Workers & Pages > Create > Create Worker`.
-- Deploy the worker by clicking **Deploy**.
-- Edit the code by clicking **Edit Code**.
-- **Maunally:**
-    - Upload `worker.js` into **Cloudflare**.
-    - Modify the [variables](#-variables).
-- **Dynamic:**
-    - Generate the code using [code generator](https://vauth.github.io/filestream-cf/).
-    - Copy paste the generated code to cloudflare workers.
-- Finally, **Deploy**.
-
-[![Deploy to Cloudflare Workers](https://deploy.workers.cloudflare.com/button)](https://deploy.workers.cloudflare.com/?url=https://github.com/vauth/filestream-cf)
-### Setup:
-- Once you deployed the bot on Cloudflare.
-- Check `XXX.XXXX.workers.dev/getMe` to verify your bot authorization.
-- Open `XXX.XXXX.workers.dev/registerWebhook` to register your bot webhook.
-- Then you can start using your bot.
-
-<br>
-
-## 📚 Response
-```python
-Telegram Link: t.me/usernamebot/?start=GRJUYMDDJRFGK
-Inline Link: @usernamebot GRJUYMDDJRFGK
-Download Link: XX.XX.workers.dev/?file=GRJUYMDDJRFGK
-Stream Link: XX.XX.workers.dev/?file=GRJUYMDDJRFGK&mode=inline
-```
-
-### Limitation:
-- Telegram Link: `<4.00GB`
-- Inline Link: `<4.00GB`
-- Download Link: `<20.00MB`
-- Stream Link: `<20.00MB`
-
-<br>
-
-## 📷 Screenshot
-
-<a href="#Screenshot"><img src="https://github.com/user-attachments/assets/09101285-c68c-44a1-aaa1-e2d5c4c0cf90" width="300px"></a>
+## 2. MTProto Backend Setup (`backend/` folder)
+Kyunki Cloudflare Workers seedha Telegram official Bot API se 20MB+ download nahi kar sakta, `backend/` folder ko Render/Railway/Koyeb/VPS par deploy karein aur ye Environment Variables set karein:
+- `API_ID` (my.telegram.org se)
+- `API_HASH` (my.telegram.org se)
+- `BOT_TOKEN` (@BotFather se)
+- `CHANNEL_ID` (`-100...`)
+- `STREAM_SECRET` (`worker.js` se match karein)
