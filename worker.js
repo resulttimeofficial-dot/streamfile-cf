@@ -1,6 +1,6 @@
 // ---------- Insert Your Data ---------- //
 
-const BOT_TOKEN = "YOUR_NEW_BOT_TOKEN"; // @BotFather se naya token dalein
+const BOT_TOKEN = "9238802951:AAFI_qvOicQ1FcNyHLKunJbw4D9FY50ajr0"; // @BotFather se naya token dalein
 const BOT_WEBHOOK = "/endpoint"; // Let it be as it is.
 const BOT_SECRET = "rajnishkumar"; // Only [A-Z, a-z, 0-9, _, -] allowed.
 const BOT_OWNER = 9056000830; // Insert your telegram account id.
